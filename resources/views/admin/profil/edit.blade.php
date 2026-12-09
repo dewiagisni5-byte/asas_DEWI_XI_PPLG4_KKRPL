@@ -1,0 +1,70 @@
+@extends('layouts.utama')
+
+@section('title', 'Edit Profil PPLG')
+
+@section('content')
+
+<div class="main-card">
+    <h3 class="section-title mb-3">Edit Profil PPLG</h3>
+    <p class="text-secondary">Ubah informasi profil jurusan di bawah ini.</p>
+
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger">
+            @foreach($errors->all() as $error)
+                <div>{{ $error }}</div>
+            @endforeach
+        </div>
+    @endif
+
+    <form action="{{ route('admin.profil.edit', $profil->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div class="mb-3">
+            <label class="form-label">Nama Jurusan</label>
+            <input type="text" name="nama_jurusan"
+                class="form-control"
+                value="{{ old('nama_jurusan', $profil->nama_jurusan) }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nama Sekolah</label>
+            <input type="text" name="nama_sekolah"
+                class="form-control"
+                value="{{ old('nama_sekolah', $profil->nama_sekolah) }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Deskripsi</label>
+            <textarea name="deskripsi" class="form-control" rows="4">{{ old('deskripsi', $profil->deskripsi) }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Visi</label>
+            <textarea name="visi" class="form-control" rows="3">{{ old('visi', $profil->visi) }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Misi</label>
+            <textarea name="misi" class="form-control" rows="4">{{ old('misi', $profil->misi) }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan Perubahan
+        </button>
+
+        <a href="{{ route('profil') }}" class="btn btn-secondary">
+            Kembali
+        </a>
+    </form>
+</div>
+
+@endsection
